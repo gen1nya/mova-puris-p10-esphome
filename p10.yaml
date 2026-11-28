@@ -1,0 +1,52 @@
+substitutions:
+  build_version: "0.2.0"
+
+esphome:
+  name: puris-p10
+  project:
+    name: local.puris_p10
+    version: ${build_version}
+
+esp32:
+  variant: esp32c2
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_XTAL_FREQ_26: "y"
+      CONFIG_ESP_CONSOLE_NONE: "y"
+  flash_size: 4MB
+  flash_mode: dio
+  flash_frequency: 60MHz
+  partitions: partitions.csv
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  reboot_timeout: 0s
+
+logger:
+  baud_rate: 0
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [puris_p10]
+
+fan:
+  - platform: puris_p10
+    name: Purifier
+    air_level:
+      name: Air quality level
+    air_raw:
+      name: Air quality raw
+      disabled_by_default: true

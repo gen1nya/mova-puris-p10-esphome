@@ -10,6 +10,8 @@ Control a MOVA Puris P10 air purifier locally from Home Assistant. The ESP8684 W
 
 Tested on one P10 with an **ESP8684-MINI-1 (ESP32-C2), 4 MiB flash and a 26 MHz crystal**. The first installation uses a 3.3 V USB–UART adapter. Subsequent updates work over Wi-Fi. This release distributes source so each owner builds an image with their own credentials.
 
+For a replacement ESP board or a separate UART implementation, see the [main-controller UART protocol](docs/uart-protocol.md) for wiring, frame layouts and a complete fan-mode exchange.
+
 ## 1. Build your firmware
 
 On Linux or macOS, open a terminal in the project directory. Use Python 3.12 or 3.13. The first build downloads the ESP-IDF toolchain.
